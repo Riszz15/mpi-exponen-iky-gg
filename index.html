@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💉 Riszz Suntik Sosmed Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        body {
+            background: #0b0b0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(20, 20, 30, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 28px;
+            padding: 40px 35px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+        }
+        .card h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff2d75, #ff8a00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .sub {
+            text-align: center;
+            color: #8888aa;
+            font-size: 14px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 18px;
+        }
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .platform-btn {
+            background: #1a1a2a;
+            border: 1px solid #2a2a3e;
+            border-radius: 12px;
+            padding: 14px 0;
+            text-align: center;
+            color: #aaa;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.25s;
+            user-select: none;
+        }
+        .platform-btn.active {
+            border-color: #ff2d75;
+            background: #2a1a2a;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 45, 117, 0.15);
+        }
+        .platform-btn:hover {
+            background: #22223a;
+        }
+        .platform-btn .icon {
+            display: block;
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+        .input-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid #2a2a3e;
+            background: #111118;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+            min-width: 180px;
+        }
+        .input-area input:focus {
+            border-color: #ff2d75;
+            box-shadow: 0 0 25px rgba(255, 45, 117, 0.08);
+        }
+        .input-area button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff2d75, #ff8a00);
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+        .input-area button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 45, 117, 0.3);
+        }
+        .input-area button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .status-box {
+            background: #0d0d16;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 18px 0;
+            border: 1px solid #1a1a2a;
+            min-height: 60px;
+        }
+        .status-box .log {
+            color: #88bbdd;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+        .status-box .log .highlight {
+            color: #ffcc00;
+        }
+        .status-box .log .success {
+            color: #44ff88;
+        }
+        .status-box .log .error {
+            color: #ff4466;
+        }
+        .progress-wrap {
+            background: #11111a;
+            border-radius: 40px;
+            height: 10px;
+            overflow: hidden;
+            margin: 14px 0 10px;
+            border: 1px solid #1a1a2a;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff2d75, #ff8a00);
+            border-radius: 40px;
+            transition: width 0.3s ease;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            color: #667;
+            font-size: 13px;
+            padding: 0 4px;
+        }
+        .stats-row span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stats-row strong {
+            color: #dde;
+            font-weight: 600;
+        }
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #445;
+            font-size: 12px;
+            border-top: 1px solid #181822;
+            padding-top: 18px;
+        }
+        .footer-note a {
+            color: #ff2d75;
+            text-decoration: none;
+        }
+        @media (max-width: 520px) {
+            .platform-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>💉 Riszz Suntik Sosmed</h1>
+        <div class="sub">Tambah followers, likes, views — instan &amp; gratis</div>
+
+        <!-- Pilih Platform -->
+        <div class="platform-grid" id="platformGrid">
+            <div class="platform-btn active" data-platform="instagram">
+                <span class="icon">📸</span> Instagram
+            </div>
+            <div class="platform-btn" data-platform="tiktok">
+                <span class="icon">🎵</span> TikTok
+            </div>
+            <div class="platform-btn" data-platform="youtube">
+                <span class="icon">▶️</span> YouTube
+            </div>
+            <div class="platform-btn" data-platform="twitter">
+                <span class="icon">🐦</span> Twitter
+            </div>
+        </div>
+
+        <!-- Input -->
+        <div class="input-area">
+            <input type="text" id="targetInput" placeholder="Username / link / ID target..." value="zmz_demo">
+            <button id="startBtn">🚀 Mulai Suntik</button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="stats-row">
+            <span>🔹 Selesai: <strong id="doneCount">0</strong></span>
+            <span>🔸 Gagal: <strong id="failCount">0</strong></span>
+            <span>⏳ <strong id="statusLabel">Siap</strong></span>
+        </div>
+
+        <!-- Log -->
+        <div class="status-box">
+            <div class="log" id="logArea">
+                &gt; System ready.<br>
+                &gt; Pilih platform dan masukkan target.<br>
+                &gt; Klik "Mulai Suntik" untuk menjalankan.
+            </div>
+        </div>
+
+        <div class="footer-note">
+            ⚡ Mode simulasi — semua angka dan log adalah <strong>demonstrasi teknis</strong>.<br>
+            Untuk layanan nyata, gunakan API resmi atau jasa berbayar.
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  💉 Riszz Suntik Sosmed — Simulasi Visual dengan Log Realistis
+        // ================================================================
+
+        // --- DOM refs ---
+        const platformBtns = document.querySelectorAll('.platform-btn');
+        const targetInput = document.getElementById('targetInput');
+        const startBtn = document.getElementById('startBtn');
+        const progressBar = document.getElementById('progressBar');
+        const doneCount = document.getElementById('doneCount');
+        const failCount = document.getElementById('failCount');
+        const statusLabel = document.getElementById('statusLabel');
+        const logArea = document.getElementById('logArea');
+
+        // --- State ---
+        let currentPlatform = 'instagram';
+        let isRunning = false;
+        let intervalId = null;
+        let done = 0;
+        let fail = 0;
+        const TARGET_TOTAL = 100; // target jumlah "suntik" yang disimulasikan
+        let progress = 0;
+        let logLines = [];
+
+        // --- Platform emoji mapping ---
+        const platformEmoji = {
+            instagram: '📸',
+            tiktok: '🎵',
+            youtube: '▶️',
+            twitter: '🐦'
+        };
+
+        // --- Platform display names ---
+        const platformNames = {
+            instagram: 'Instagram',
+            tiktok: 'TikTok',
+            youtube: 'YouTube',
+            twitter: 'Twitter'
+        };
+
+        // --- Logging ---
+        function addLog(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString('id-ID', { hour12: false });
+            const prefix = `[${timestamp}]`;
+            let className = '';
+            if (type === 'success') className = 'success';
+            else if (type === 'error') className = 'error';
+            else if (type === 'highlight') className = 'highlight';
+
+            const line = `<span class="${className}">${prefix} ${message}</span>`;
+            logLines.push(line);
+            // keep last 25 lines
+            if (logLines.length > 25) logLines.shift();
+            logArea.innerHTML = logLines.join('<br>');
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+
+        // --- Reset UI ---
+        function resetUI() {
+            progress = 0;
+            done = 0;
+            fail = 0;
+            progressBar.style.width = '0%';
+            doneCount.textContent = '0';
+            failCount.textContent = '0';
+            statusLabel.textContent = 'Siap';
+            startBtn.disabled = false;
+            startBtn.textContent = '🚀 Mulai Suntik';
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+            isRunning = false;
+        }
+
+        // --- Simulasi utama ---
+        function startInjection() {
+            if (isRunning) return;
+
+            const target = targetInput.value.trim();
+            if (!target) {
+                addLog('⚠️ Masukkan username / link target terlebih dahulu.', 'error');
+                return;
+            }
+
+            resetUI();
+            isRunning = true;
+            startBtn.disabled = true;
+            startBtn.textContent = '⏳ Proses...';
+            statusLabel.textContent = 'Menyuntik...';
+
+            const platform = currentPlatform;
+            const emoji = platformEmoji[platform] || '🔹';
+            const pName = platformNames[platform] || platform;
+
+            addLog(`🚀 Mulai suntik untuk <strong>${pName}</strong> (${emoji}) ke target <strong>${target}</strong>`, 'highlight');
+            addLog(`📋 Target: ${TARGET_TOTAL} unit engagement.`);
+
+            // Simulasi progress dengan random delay dan hasil
+            let step = 0;
+            const maxSteps = TARGET_TOTAL;
+
+            // Kadang gagal (5-15% gagal) biar realistis
+            const failRate = 0.08 + Math.random() * 0.1;
+
+            intervalId = setInterval(() => {
+                step++;
+
+                // Random apakah berhasil atau gagal
+                const isSuccess = Math.random() > failRate;
+
+                if (isSuccess) {
+                    done++;
+                    const randomType = Math.random() > 0.6 ? 'followers' : (Math.random() > 0.5 ? 'likes' : 'views');
+                    addLog(`✅ +1 ${randomType} berhasil ditambahkan (${done}/${TARGET_TOTAL})`, 'success');
+                } else {
+                    fail++;
+                    addLog(`❌ Gagal — target tidak merespons (${fail} gagal)`, 'error');
+                }
+
+                // Update progress
+                progress = Math.min(100, (step / maxSteps) * 100);
+                progressBar.style.width = progress + '%';
+                doneCount.textContent = done;
+                failCount.textContent = fail;
+
+                // Selesai
+                if (step >= maxSteps) {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                    isRunning = false;
+                    startBtn.disabled = false;
+                    startBtn.textContent = '🔄 Suntik Lagi';
+                    statusLabel.textContent = '✅ Selesai';
+
+                    const totalSuccess = done;
+                    const totalFail = fail;
+                    addLog(`🏁 <strong>Selesai!</strong> Berhasil: ${totalSuccess}, Gagal: ${totalFail}`, 'highlight');
+
+                    if (totalSuccess > 50) {
+                        addLog(`🔥 ${pName} target ${target} berhasil mendapatkan suntikan!`, 'success');
+                    } else {
+                        addLog(`⚠️ Hasil kurang maksimal — coba lagi dengan target lain.`, 'error');
+                    }
+
+                    // Reset setelah 3 detik
+                    setTimeout(() => {
+                        if (!isRunning) {
+                            startBtn.textContent = '🚀 Mulai Suntik';
+                            statusLabel.textContent = 'Siap';
+                        }
+                    }, 3000);
+                }
+            }, 180 + Math.random() * 250); // delay random biar natural
+        }
+
+        // --- Event: Platform selection ---
+        platformBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (isRunning) {
+                    addLog('⛔ Tidak bisa ganti platform saat proses berjalan.', 'error');
+                    return;
+                }
+                platformBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentPlatform = btn.dataset.platform;
+                const pName = platformNames[currentPlatform] || currentPlatform;
+                addLog(`🔄 Pindah ke platform: <strong>${pName}</strong>`, 'highlight');
+                resetUI();
+            });
+        });
+
+        // --- Event: Start button ---
+        startBtn.addEventListener('click', startInjection);
+
+        // --- Event: Enter key ---
+        targetInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                startInjection();
+            }
+        });
+
+        // --- Init log ---
+        addLog('💉 ZmZ Suntik Sosmed siap digunakan.');
+        addLog('📌 Pilih platform, masukkan target, lalu klik Mulai.');
+        addLog('⚠️ Ini adalah simulasi — tidak memengaruhi akun sungguhan.');
+
+        console.log('💉 Riszz Suntik Sosmed — siap jalan.');
+    </script>
+</body>
+</html>
